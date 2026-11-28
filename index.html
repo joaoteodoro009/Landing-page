@@ -6,6 +6,10 @@
 <title>João Teodoro – Estudante de Engenharia de Software</title>
 <meta name="description" content="Portfólio de João Teodoro, estudante de Engenharia de Software e desenvolvedor front-end em formação." />
 <meta name="theme-color" content="#05050d" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="João Teodoro – Estudante de Engenharia de Software" />
+<meta property="og:description" content="Estudante de Engenharia de Software e desenvolvedor front-end em formação. Aberto a estágio e a projetos de sites." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c5cdc'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='800' font-size='28' fill='white'%3EJT%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -99,6 +103,9 @@ header.scrolled{background:rgba(5,5,13,.78);backdrop-filter:blur(14px);-webkit-b
 .stage.no3d::before{inset:12%;border:1px dashed rgba(160,140,240,.5);animation:spin 26s linear infinite}
 .stage.no3d::after{inset:4%;border:1px solid rgba(110,168,255,.2);border-top-color:rgba(110,168,255,.8);animation:spin 16s linear infinite reverse}
 @keyframes spin{to{rotate:360deg}}
+.pause{position:absolute;right:max(20px,calc((100% - 1120px)/2));bottom:24px;z-index:3;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:rgba(17,15,32,.7);color:var(--muted);font-size:.82rem;cursor:pointer;transition:color .2s,border-color .2s}
+.pause:hover{color:var(--text);border-color:var(--soft)}
+html.paused *,html.paused *::before,html.paused *::after{animation-play-state:paused!important}
 .cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;display:grid;place-items:center;width:44px;height:44px}
 .cue span{width:22px;height:36px;border:1.5px solid var(--line2);border-radius:12px;position:relative}
 .cue span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--soft);animation:wheel 1.8s ease-in-out infinite}
@@ -198,10 +205,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
   .logo .name{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
-  .line i{transform:none}.fade{opacity:1}
-  .js .rv{opacity:1;translate:0 0}
 }
 </style>
 </head>
@@ -253,6 +257,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
         <canvas id="scene"></canvas>
       </div>
     </div>
+    <button class="pause" id="pause" type="button" aria-pressed="false">Pausar animações</button>
     <a class="cue" href="#sobre" aria-label="Ir para Sobre mim"><span></span></a>
   </section>
 
@@ -396,7 +401,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
     var links={};menu.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href')]=a});
     var so=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting)Object.keys(links).forEach(function(k){links[k].classList.toggle('active',k==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
     document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s)});
-    if(!reduce){
+    {
       document.documentElement.classList.add('js');
       var ro=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.12});
       document.querySelectorAll('.rv').forEach(function(el){ro.observe(el)});
@@ -414,7 +419,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
 
   /* terminal typing */
   var code=document.getElementById('typed');
-  if(code&&!reduce&&'IntersectionObserver' in window){
+  if(code&&'IntersectionObserver' in window){
     var full=code.innerHTML,cmd='ls projetos/';
     var pre='<span class="pr">joao@portfolio</span>:<span class="pa">~</span>$ ';
     code.innerHTML=pre;
@@ -435,6 +440,10 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
     function done(m){toast.textContent=m;clearTimeout(tt);tt=setTimeout(function(){toast.textContent=''},2600)}
     try{navigator.clipboard.writeText(EMAIL).then(function(){done('E-mail copiado: '+EMAIL)},function(){done(EMAIL)})}catch(e){done(EMAIL)}
   });
+
+  /* pausar animações */
+  var paused=false,pb=document.getElementById('pause');
+  pb.addEventListener('click',function(){paused=!paused;document.documentElement.classList.toggle('paused',paused);pb.textContent=paused?'Retomar animações':'Pausar animações';pb.setAttribute('aria-pressed',String(paused))});
 
   /* ---------- 3D: as linguagens orbitando a foto ---------- */
   var stage=document.getElementById('stage'),cv=document.getElementById('scene');
@@ -489,7 +498,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
     var tx=0,ty=0,t0=performance.now(),visible=true,wp=new T.Vector3();
     function size(){var w=stage.clientWidth;r.setSize(w,w,false)}
     function frame(now){
-      var t=(now-t0)/1000;
+      var t=(now-t0)/1000*(reduce?.6:1);
       sprites.forEach(function(s){
         var a=s.userData.o+t*.32;
         s.position.set(Math.cos(a)*R,Math.sin(a)*R,Math.sin(t*1.4+s.userData.o*2)*.06);
@@ -503,10 +512,9 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
       mouse.rotation.x+=(ty*.22-mouse.rotation.x)*.05;
       r.render(scene,cam);
     }
-    function loop(now){if(visible&&!document.hidden)frame(now);requestAnimationFrame(loop)}
+    function loop(now){if(visible&&!paused&&!document.hidden)frame(now);requestAnimationFrame(loop)}
     size();addEventListener('resize',size);
-    if(reduce){frame(t0+2200)}
-    else{
+    {
       if(canHover)addEventListener('pointermove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
       if('IntersectionObserver' in window)new IntersectionObserver(function(en){visible=en[0].isIntersecting}).observe(stage);
       requestAnimationFrame(loop);
