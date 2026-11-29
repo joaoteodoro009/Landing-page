@@ -179,10 +179,22 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 .tile:hover svg{transform:translateY(-4px) scale(1.06)}
 
 /* projects */
-.pcard{display:grid;grid-template-columns:1.1fr .9fr;gap:0;padding:0;align-items:stretch}
-.pshot{display:block;overflow:hidden;background:#08081a;border-right:1px solid var(--line)}
-.pshot img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.pcard:hover .pshot img{transform:scale(1.04)}
+.pcard{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:0;padding:0;align-items:stretch}
+.pshot{position:relative;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:22px;background:#08081a;border-right:1px solid var(--line)}
+.slides{position:relative;aspect-ratio:2/1;margin:18px 30px 6px 0;perspective:1100px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.pstack{position:absolute;inset:0;transform-style:preserve-3d;animation:pcard 7s ease-in-out infinite alternate}
+@keyframes pcard{from{transform:rotateY(-7deg) rotateX(3deg)}to{transform:rotateY(7deg) rotateX(-3deg)}}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;border:1px solid var(--line2);background:#fff;backface-visibility:hidden;box-shadow:0 22px 46px -18px rgba(0,0,0,.85),0 0 0 1px rgba(124,92,220,.12);
+  transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s ease,filter .8s;transform-origin:0 50%;transform:translate3d(0,0,0)}
+.slide[data-pos="0"]{z-index:3}
+.slide[data-pos="1"]{z-index:2;transform:translate3d(16px,-11px,-60px) rotateY(-5deg);filter:brightness(.72)}
+.slide[data-pos="2"]{z-index:1;transform:translate3d(32px,-22px,-120px) rotateY(-9deg);filter:brightness(.5)}
+.slide.out{z-index:4;transform:translate3d(-30%,6px,120px) rotateY(-78deg) rotateZ(-4deg);opacity:0;filter:brightness(1)}
+.slide.snap{transition:none}
+.pdots{display:flex;justify-content:center;gap:2px}
+.pdt{position:relative;width:32px;height:32px;border:0;background:none;cursor:pointer}
+.pdt::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:4px;margin:-2px 0 0 -11px;border-radius:4px;background:var(--line2);transition:background .3s,width .3s,margin .3s}
+.pdt.on::after{width:30px;margin-left:-15px;background:var(--soft)}
 .pinfo{padding:34px}
 .pinfo h3{font-size:1.6rem;margin-bottom:12px}
 .pinfo p{color:var(--muted)}
@@ -243,7 +255,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
 @media (max-width:640px){
   section{padding:60px 0}
   .about-grid{grid-template-columns:1fr}
-  .pcard{grid-template-columns:1fr}.pshot{border-right:0;border-bottom:1px solid var(--line)}.pinfo{padding:26px}
+  .pcard{grid-template-columns:1fr}.pshot{border-right:0;border-bottom:1px solid var(--line);padding:16px}.pinfo{padding:26px}
   .about-card,.exp-card{padding:26px}
   .exp{gap:0 18px}
   .actions .btn{flex:1 1 100%}
@@ -396,9 +408,10 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
         <p>Meus projetos, com descrição e link.</p>
       </div>
       <article class="glass pcard rv">
-        <a class="pshot" href="https://studeobarbaragomes.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site do Studio Bárbara Gomes">
-          <img src="projeto-barbara-gomes.jpg" width="1200" height="565" loading="lazy" alt="Página inicial do site do Studio Bárbara Gomes, com fundo rosa e foto de um olho com sobrancelha desenhada">
-        </a>
+        <div class="pshot" id="pshot" role="group" aria-roledescription="carrossel" aria-label="Imagens do site Studio Bárbara Gomes">
+          <div class="slides"><div class="pstack"><img class="slide on" src="projeto-barbara-hero.jpg" width="900" height="424" loading="eager" alt="Início do site: título "Sobrancelhas e lábios com naturalidade e precisão" e foto de um olho com sobrancelha desenhada"><img class="slide" src="projeto-barbara-servicos.jpg" width="900" height="424" loading="lazy" alt="Seção de serviços do site, com quatro cartões: design personalizado, brow lamination, micropigmentação e micropigmentação labial"><img class="slide" src="projeto-barbara-processo.jpg" width="900" height="424" loading="lazy" alt="Seção de processo do site, com foto de um atendimento e os quatro passos do primeiro contato ao retoque"></div></div>
+          <div class="pdots"><button type="button" class="pdt on" aria-label="Ver imagem 1 de 3" aria-current="true"></button><button type="button" class="pdt" aria-label="Ver imagem 2 de 3"></button><button type="button" class="pdt" aria-label="Ver imagem 3 de 3"></button></div>
+        </div>
         <div class="pinfo">
           <span class="tag">Projeto 01 · Site para cliente</span>
           <h3>Studio Bárbara Gomes</h3>
@@ -530,6 +543,37 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
     },{threshold:.5});
     to.observe(code);
   }
+
+  /* carrossel do projeto */
+  (function(){
+    var box=document.getElementById('pshot');if(!box)return;
+    var sl=box.querySelectorAll('.slide'),dt=box.querySelectorAll('.pdt'),cur=0,hold=false,vis=false,t0;
+    function place(){sl.forEach(function(e,i){e.setAttribute('data-pos',String((i-cur+sl.length)%sl.length))})}
+    function go(n){
+      var prev=cur;cur=(n+sl.length)%sl.length;if(prev===cur)return;
+      var old=sl[prev];old.classList.add('out');place();
+      setTimeout(function(){old.classList.add('snap');old.classList.remove('out');void old.offsetWidth;old.classList.remove('snap')},850);
+      dt.forEach(function(e,i){e.classList.toggle('on',i===cur);if(i===cur)e.setAttribute('aria-current','true');else e.removeAttribute('aria-current')});
+      t0=Date.now();
+    }
+    place();
+    var sd=box.querySelector('.slides');
+    if(window.matchMedia&&matchMedia('(hover:hover)').matches){
+      box.addEventListener('mousemove',function(e){var r=box.getBoundingClientRect();sd.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*14).toFixed(1)+'deg');sd.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*10).toFixed(1)+'deg')});
+      box.addEventListener('mouseleave',function(){sd.style.setProperty('--ry','0deg');sd.style.setProperty('--rx','0deg')});
+    }
+    dt.forEach(function(d,i){d.addEventListener('click',function(){go(i)})});
+    box.addEventListener('mouseenter',function(){hold=true});
+    box.addEventListener('mouseleave',function(){hold=false;t0=Date.now()});
+    box.addEventListener('focusin',function(){hold=true});
+    box.addEventListener('focusout',function(){hold=false;t0=Date.now()});
+    var sx=null;
+    box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    box.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))},{passive:true});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting;t0=Date.now()},{threshold:.3}).observe(box);else vis=true;
+    t0=Date.now();
+    setInterval(function(){if(hold||paused||!vis||document.hidden)return;if(Date.now()-t0>3600)go(cur+1)},400);
+  })();
 
   /* copy email */
   var copyBtn=document.getElementById('copy'),toast=document.getElementById('toast'),tt;
