@@ -208,7 +208,10 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 .pcard.rev .pshot{order:2;border-right:0;border-left:1px solid var(--line)}
 .pnote{margin:14px 0 0;font-size:.85rem;color:var(--muted)}
 .btn.off{cursor:default;opacity:.6;background:transparent;border:1px dashed var(--line2);box-shadow:none;color:var(--muted)}
-.pdots{display:flex;justify-content:center;gap:2px}
+.pdots{display:flex;justify-content:center;align-items:center;gap:2px}
+.pfa{display:grid;place-items:center;width:32px;height:32px;margin:0 6px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;transition:background .25s,border-color .25s}
+.pfa:hover{background:var(--purple);border-color:var(--purple)}
+.pfa svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pdt{position:relative;width:32px;height:32px;border:0;background:none;cursor:pointer}
 .pdt::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:4px;margin:-2px 0 0 -11px;border-radius:4px;background:var(--line2);transition:background .3s,width .3s,margin .3s}
 .pdt.on::after{width:30px;margin-left:-15px;background:var(--soft)}
@@ -339,8 +342,12 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
 .cx-big{font:300 4.4rem/1 var(--display);letter-spacing:-.04em}
 .cx-big em{display:block;margin-top:4px;font:500 .78rem var(--body);font-style:normal;letter-spacing:.04em;color:var(--muted)}
 .cx-cimg{position:relative;overflow:hidden}
-.cx-cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transition:transform .7s cubic-bezier(.2,.8,.2,1);-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}
+.cx-cin{position:absolute;inset:0}
+.cx-cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .9s ease;-webkit-mask:linear-gradient(90deg,transparent,#000 35%);mask:linear-gradient(90deg,transparent,#000 35%)}
+.cx-cimg img.on{opacity:1}
 .cx-card:hover .cx-cimg img{transform:scale(1.07)}
+.cx-ctext b,.cx-ctext small{transition:opacity .4s ease}
+.cx-card.swap .cx-ctext b,.cx-card.swap .cx-ctext small{opacity:0}
 .cx-go{position:absolute;right:22px;bottom:22px;z-index:2;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .3s}
 .cx-card:hover .cx-go{background:var(--purple)}
 .cx-go svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -466,10 +473,10 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
 
     <a class="cx-card" data-a="card" href="#projetos" aria-label="Ver os projetos">
       <span class="cx-ctext">
-        <span><small>Projetos</small><b>Studio Bárbara Gomes e site de casamento</b></span>
+        <span><small id="cxk">Projeto 01</small><b id="cxn">Studio Bárbara Gomes</b></span>
         <span class="cx-big">02<em>projetos entregues</em></span>
       </span>
-      <span class="cx-cimg"><img data-a="cimg" src="projeto-barbara-hero.jpg" alt="" width="900" height="424"></span>
+      <span class="cx-cimg"><span class="cx-cin" data-a="cimg"><img class="on" src="projeto-barbara-hero.jpg" alt="" width="900" height="424"><img src="casamento-2.jpg" alt="" width="1000" height="471"></span></span>
       <span class="cx-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
     </a>
 
@@ -581,7 +588,7 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
       <article class="glass pcard rv" data-name="Studio Bárbara Gomes">
         <div class="pshot" id="pshot" role="group" aria-roledescription="carrossel" aria-label="Imagens do site Studio Bárbara Gomes">
           <div class="slides"><div class="pstack"><img class="slide on" src="projeto-barbara-hero.jpg" width="900" height="424" loading="eager" alt="Início do site: título "Sobrancelhas e lábios com naturalidade e precisão" e foto de um olho com sobrancelha desenhada"><img class="slide" src="projeto-barbara-servicos.jpg" width="900" height="424" loading="lazy" alt="Seção de serviços do site, com quatro cartões: design personalizado, brow lamination, micropigmentação e micropigmentação labial"><img class="slide" src="projeto-barbara-processo.jpg" width="900" height="424" loading="lazy" alt="Seção de processo do site, com foto de um atendimento e os quatro passos do primeiro contato ao retoque"></div></div>
-          <div class="pdots"><button type="button" class="pdt on" aria-label="Ver imagem 1 de 3" aria-current="true"></button><button type="button" class="pdt" aria-label="Ver imagem 2 de 3"></button><button type="button" class="pdt" aria-label="Ver imagem 3 de 3"></button></div>
+          <div class="pdots"><button type="button" class="pfa" data-d="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="pdt on" aria-label="Ver imagem 1 de 3" aria-current="true"></button><button type="button" class="pdt" aria-label="Ver imagem 2 de 3"></button><button type="button" class="pdt" aria-label="Ver imagem 3 de 3"></button><button type="button" class="pfa" data-d="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
         </div>
         <div class="pinfo">
           <span class="tag">Projeto 01 · Site para cliente</span>
@@ -598,10 +605,10 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
           </p>
         </div>
       </article>
-      <article class="glass pcard rev rv" data-name="Site de casamento" hidden>
+      <article class="glass pcard rv" data-name="Site de casamento" hidden>
         <div class="pshot" role="group" aria-roledescription="carrossel" aria-label="Imagens do site de casamento">
           <div class="slides"><div class="pstack"><img class="slide on" src="casamento-1.jpg" width="1000" height="472" loading="lazy" alt="Capa do convite com monograma das iniciais dos noivos entre rosas brancas e botão Abrir"><img class="slide" src="casamento-2.jpg" width="1000" height="472" loading="lazy" alt="Abertura do site com o nome dos noivos e a data sobre uma pintura de lago com dois cisnes"><img class="slide" src="casamento-3.jpg" width="1000" height="472" loading="lazy" alt="Seção Programação do dia com os horários da chegada, da cerimônia e da recepção"><img class="slide" src="casamento-4.jpg" width="1000" height="472" loading="lazy" alt="Formulário de confirmação de presença com nome, e-mail, presença, número de pessoas e recado"><img class="slide" src="casamento-5.jpg" width="1000" height="472" loading="lazy" alt="Lista de presentes dividida em cozinha e quarto, com botões Quero presentear"><img class="slide" src="casamento-6.jpg" width="1000" height="472" loading="lazy" alt="Seção do local da festa com foto do espaço; o endereço aparece desfocado"></div></div>
-          <div class="pdots"><button type="button" class="pdt on" aria-label="Ver imagem 1 de 6" aria-current="true"></button><button type="button" class="pdt" aria-label="Ver imagem 2 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 3 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 4 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 5 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 6 de 6"></button></div>
+          <div class="pdots"><button type="button" class="pfa" data-d="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="pdt on" aria-label="Ver imagem 1 de 6" aria-current="true"></button><button type="button" class="pdt" aria-label="Ver imagem 2 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 3 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 4 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 5 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 6 de 6"></button><button type="button" class="pfa" data-d="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
         </div>
         <div class="pinfo">
           <span class="tag">Projeto 02 · Site de casamento</span>
@@ -755,6 +762,7 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
       box.addEventListener('mouseleave',function(){sd.style.setProperty('--ry','0deg');sd.style.setProperty('--rx','0deg')});
     }
     dt.forEach(function(d,i){d.addEventListener('click',function(){go(i)})});
+    box.querySelectorAll('.pfa').forEach(function(b){b.addEventListener('click',function(){go(cur+Number(b.getAttribute('data-d')))})});
     box.addEventListener('mouseenter',function(){hold=true});
     box.addEventListener('mouseleave',function(){hold=false;t0=Date.now()});
     box.addEventListener('focusin',function(){hold=true});
@@ -782,6 +790,22 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
     }
     document.getElementById('pprev').addEventListener('click',function(){show(cur-1,-1)});
     document.getElementById('pnext').addEventListener('click',function(){show(cur+1,1)});
+    document.addEventListener('showproj',function(e){if(e.detail!==cur)show(e.detail,1)});
+  })();
+
+  /* card do topo: alterna sozinho entre os projetos */
+  (function(){
+    var card=document.querySelector('.cx-card');if(!card)return;
+    var imgs=card.querySelectorAll('.cx-cimg img'),k=document.getElementById('cxk'),n=document.getElementById('cxn');
+    var list=[['Projeto 01','Studio Bárbara Gomes'],['Projeto 02','Site de casamento']],i=0,hold=false;
+    card.addEventListener('mouseenter',function(){hold=true});card.addEventListener('mouseleave',function(){hold=false});
+    card.addEventListener('click',function(){document.dispatchEvent(new CustomEvent('showproj',{detail:i}))});
+    setInterval(function(){
+      if(hold||paused||document.hidden)return;
+      i=(i+1)%list.length;card.classList.add('swap');
+      imgs.forEach(function(im,j){im.classList.toggle('on',j===i)});
+      setTimeout(function(){k.textContent=list[i][0];n.textContent=list[i][1];card.classList.remove('swap')},400);
+    },4000);
   })();
 
   /* links que saem do ar numa data (ex.: site de casamento) */
@@ -1152,7 +1176,7 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
       scrollTo(0,0);root.classList.add('cx-lock');
       var parts={f:0,i:0},shown=0,t0=performance.now();
       if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){parts.f=1});else parts.f=1;
-      var im=els.cimg;
+      var im=els.cimg&&els.cimg.querySelector?els.cimg.querySelector('img'):els.cimg;
       if(!im||im.complete)parts.i=1;else{im.addEventListener('load',function(){parts.i=1});im.addEventListener('error',function(){parts.i=1})}
       (function tick(){
         var target=(parts.f*1+parts.i*.6+(window.THREE?1:1))/2.6,el=performance.now()-t0;
