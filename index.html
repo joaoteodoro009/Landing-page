@@ -179,6 +179,16 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 .tile:hover svg{transform:translateY(-4px) scale(1.06)}
 
 /* projects */
+.pcard{display:grid;grid-template-columns:1.1fr .9fr;gap:0;padding:0;align-items:stretch}
+.pshot{display:block;overflow:hidden;background:#08081a;border-right:1px solid var(--line)}
+.pshot img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .pshot img{transform:scale(1.04)}
+.pinfo{padding:34px}
+.pinfo h3{font-size:1.6rem;margin-bottom:12px}
+.pinfo p{color:var(--muted)}
+.pinfo .checks{margin:18px 0 0}
+.pbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.pmore{margin-top:22px;text-align:center;color:var(--muted);font-size:.92rem}
 .proj{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
 .term{border-radius:22px;background:#08081a;border:1px solid var(--line2);box-shadow:0 30px 80px -30px rgba(124,92,220,.6);overflow:hidden}
 .term-top{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted)}
@@ -233,6 +243,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
 @media (max-width:640px){
   section{padding:60px 0}
   .about-grid{grid-template-columns:1fr}
+  .pcard{grid-template-columns:1fr}.pshot{border-right:0;border-bottom:1px solid var(--line)}.pinfo{padding:26px}
   .about-card,.exp-card{padding:26px}
   .exp{gap:0 18px}
   .actions .btn{flex:1 1 100%}
@@ -382,19 +393,28 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
       <div class="sec-head rv">
         <span class="eyebrow"><b>03</b>// projetos</span>
         <h2>Projetos</h2>
-        <p>Projetos pessoais e acadêmicos em construção.</p>
+        <p>Meus projetos, com descrição e link.</p>
       </div>
-      <div class="proj rv">
-        <div class="term" role="img" aria-label="Terminal: projetos em construção, os primeiros chegam em breve">
-          <div class="term-top" aria-hidden="true"><i></i><i></i><i></i><span>~/projetos</span></div>
-          <pre aria-hidden="true"><code id="typed"><span class="pr">joao@portfolio</span>:<span class="pa">~</span>$ ls projetos/
-<span class="cm"># Em construção: os primeiros projetos chegam em breve.</span></code><span class="caret"></span></pre>
+      <article class="glass pcard rv">
+        <a class="pshot" href="https://studeobarbaragomes.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site do Studio Bárbara Gomes">
+          <img src="projeto-barbara-gomes.jpg" width="1200" height="565" loading="lazy" alt="Página inicial do site do Studio Bárbara Gomes, com fundo rosa e foto de um olho com sobrancelha desenhada">
+        </a>
+        <div class="pinfo">
+          <span class="tag">Projeto 01 · Site para cliente</span>
+          <h3>Studio Bárbara Gomes</h3>
+          <p>Meu primeiro projeto: um site de uma página para uma profissional de design de sobrancelhas e micropigmentação, pensado para atrair clientes e levar direto ao WhatsApp.</p>
+          <ul class="checks">
+            <li>Seções de serviços, resultados, processo e dúvidas</li>
+            <li>Botões que abrem o WhatsApp com o serviço já preenchido</li>
+            <li>Layout responsivo, publicado na Vercel</li>
+          </ul>
+          <p class="pbtns">
+            <a class="btn" href="https://studeobarbaragomes.vercel.app/" target="_blank" rel="noopener">Ver site</a>
+            <a class="btn ghost" href="#contato">Quero um site assim</a>
+          </p>
         </div>
-        <div class="proj-side">
-          <p>Meus projetos pessoais e acadêmicos serão publicados aqui, com descrição, tecnologias e link.</p>
-          <a class="btn ghost" href="#contato">Entrar em contato</a>
-        </div>
-      </div>
+      </article>
+      <p class="pmore rv">Mais projetos serão adicionados aqui conforme eu for publicando.</p>
     </div>
   </section>
 
