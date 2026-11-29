@@ -620,10 +620,9 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
             <li>Painel privado para os noivos verem confirmações e presentes</li>
           </ul>
           <p class="pbtns">
-            <a class="btn" href="https://joaoteodoro009.github.io/Casamento-Lista/" target="_blank" rel="noopener" data-until="2027-01-19" data-off="Site encerrado após o casamento" data-note="#casnote">Ver site</a>
             <a class="btn ghost" href="#contato">Quero um site assim</a>
           </p>
-          <p class="pnote" id="casnote" data-after="O site ficou no ar até o dia do casamento, como combinado com os noivos.">No ar até 18 de janeiro de 2027. Dados pessoais desfocados nas imagens.</p>
+          <p class="pnote" id="casnote">Dados pessoais desfocados nas imagens.</p>
         </div>
       </article>
       <p class="pmore rv">O próximo projeto aqui pode ser o seu. <a href="#contato">Vamos conversar?</a></p>
@@ -808,12 +807,6 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
     },4000);
   })();
 
-  /* links que saem do ar numa data (ex.: site de casamento) */
-  document.querySelectorAll('[data-until]').forEach(function(a){
-    var end=new Date(a.getAttribute('data-until')+'T00:00:00');
-    if(new Date()>=end){var sp=document.createElement('span');sp.className='btn off';sp.textContent=a.getAttribute('data-off');a.replaceWith(sp);
-      var n=document.querySelector(a.getAttribute('data-note')||'#x');if(n)n.textContent=n.getAttribute('data-after')}
-  });
 
   /* copy email */
   var copyBtn=document.getElementById('copy'),toast=document.getElementById('toast'),tt;
