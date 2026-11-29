@@ -111,6 +111,41 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 .cue span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--soft);animation:wheel 1.8s ease-in-out infinite}
 @keyframes wheel{60%{transform:translateY(10px);opacity:0}}
 
+/* ---------- tema tech ---------- */
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.circuit{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.circuit .tr{fill:none;stroke:#2b2750;stroke-width:1.4}
+.circuit .nd{fill:#0b0a1c;stroke:#3b3570;stroke-width:1.4}
+.circuit .pl{fill:none;stroke:url(#pg);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:7 93;animation:flow 7s linear infinite}
+@keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.floor{position:absolute;left:-25%;right:-25%;bottom:-4%;height:46%;
+  background:linear-gradient(rgba(124,92,220,.38) 1px,transparent 1px) 0 0/100% 52px,linear-gradient(90deg,rgba(124,92,220,.34) 1px,transparent 1px) 0 0/68px 100%;
+  transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;
+  -webkit-mask:linear-gradient(transparent,#000 75%);mask:linear-gradient(transparent,#000 75%);animation:grid 3.5s linear infinite}
+@keyframes grid{to{background-position:0 52px,0 0}}
+.hero .wrap{position:relative;z-index:1}
+.learn{margin-top:16px;font:500 1rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--soft);min-height:1.7em}
+.learn .pr{margin-right:8px}
+.learn #word{color:var(--text)}
+.eyebrow{display:inline-block;margin-bottom:14px;font:500 .8rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--blue);letter-spacing:.03em}
+.eyebrow b{color:var(--soft);font-weight:500;margin-right:6px}
+.glow-cursor{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(124,92,220,.16),transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
+.glow-cursor.on{opacity:1}
+.editor{margin-top:26px;border-radius:22px;background:#08081a;border:1px solid var(--line2);box-shadow:0 30px 80px -34px rgba(124,92,220,.6);overflow:hidden}
+.ed-top{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ed-top>i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.ed-top>i:nth-child(2){background:#febc2e}.ed-top>i:nth-child(3){background:#28c840}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-left:10px}
+.tab{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid transparent;background:none;color:var(--muted);font:500 .82rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.tab:hover{color:var(--text)}
+.tab[aria-pressed="true"]{color:var(--text);background:rgba(124,92,220,.18);border-color:var(--line2)}
+.editor pre{margin:0;padding:22px 0 26px;min-height:196px;overflow-x:auto;font:500 .95rem/1.85 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d6d1f5}
+.ln{display:block;padding:0 24px 0 56px;position:relative;white-space:pre;opacity:0;animation:lnin .45s ease forwards;animation-delay:calc(var(--i)*90ms)}
+.ln::before{content:attr(data-n);position:absolute;left:0;width:36px;text-align:right;color:#4b4678}
+@keyframes lnin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.k{color:var(--soft)}.s{color:#9bd7b4}.f{color:var(--blue)}.t{color:#f0a0c8}.n{color:#f5c78e}.c{color:#6f6a96}
+.foot span.mono{color:#7e7a9f}
+
 /* ---------- section heads ---------- */
 .sec-head{max-width:640px;margin-bottom:40px}
 .sec-head.center{margin-inline:auto;text-align:center;max-width:760px}
@@ -202,6 +237,10 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
   .exp{gap:0 18px}
   .actions .btn{flex:1 1 100%}
   .cue{display:none}
+  .circuit{opacity:.32}
+  .floor{height:34%}
+  .tabs{margin-left:0;width:100%}
+  .editor pre{font-size:.86rem}
   .logo .name{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -210,6 +249,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
 </style>
 </head>
 <body>
+<div class="glow-cursor" id="gc" aria-hidden="true"></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div id="prog" aria-hidden="true"></div>
 
@@ -237,6 +277,25 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
 
 <main id="conteudo">
   <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <svg class="circuit" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#6ea8ff" stop-opacity="0"/><stop offset="1" stop-color="#d9ccff"/></linearGradient></defs>
+        <g class="tr-g">
+          <path class="tr" d="M0 130H230L270 170H540"/><path class="tr" d="M0 330H150L190 370H410V450H650"/>
+          <path class="tr" d="M1200 100H990L950 140H770"/><path class="tr" d="M1200 400H1050L1010 440H830V540H610"/>
+          <path class="tr" d="M320 640V560L360 520H570"/><path class="tr" d="M900 0V70L940 110H1060"/>
+        </g>
+        <circle class="nd" cx="540" cy="170" r="5"/><circle class="nd" cx="650" cy="450" r="5"/><circle class="nd" cx="770" cy="140" r="5"/>
+        <circle class="nd" cx="610" cy="540" r="5"/><circle class="nd" cx="570" cy="520" r="5"/><circle class="nd" cx="1060" cy="110" r="5"/>
+        <path class="pl" pathLength="100" d="M0 130H230L270 170H540" style="animation-duration:6s"/>
+        <path class="pl" pathLength="100" d="M0 330H150L190 370H410V450H650" style="animation-duration:8s;animation-delay:-2s"/>
+        <path class="pl" pathLength="100" d="M1200 100H990L950 140H770" style="animation-duration:7s;animation-delay:-4s"/>
+        <path class="pl" pathLength="100" d="M1200 400H1050L1010 440H830V540H610" style="animation-duration:9s;animation-delay:-1s"/>
+        <path class="pl" pathLength="100" d="M320 640V560L360 520H570" style="animation-duration:6.5s;animation-delay:-3s"/>
+        <path class="pl" pathLength="100" d="M900 0V70L940 110H1060" style="animation-duration:7.5s;animation-delay:-5s"/>
+      </svg>
+      <div class="floor"></div>
+    </div>
     <div class="wrap hero-grid">
       <div class="intro">
         <p class="status fade"><span class="dot" aria-hidden="true"></span>Aberto a estágio e a projetos de sites</p>
@@ -245,6 +304,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
           <span class="line" aria-hidden="true"><i class="grad">João Teodoro :)</i></span>
         </h1>
         <p class="role fade d2">Estudante de Engenharia de Software | Front-end em formação</p>
+        <p class="learn fade d2" aria-label="Aprendendo HTML, CSS, JavaScript, C e back-end"><span class="pr" aria-hidden="true">&gt;</span><span aria-hidden="true">aprendendo <span id="word">HTML</span></span><span class="caret" aria-hidden="true"></span></p>
         <div class="actions fade d3">
           <a class="btn" href="#projetos">Ver projetos</a>
           <a class="btn ghost" href="#contato">Entrar em contato</a>
@@ -264,6 +324,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
   <section id="sobre">
     <div class="wrap">
       <div class="sec-head center rv">
+        <span class="eyebrow"><b>01</b>// sobre</span>
         <h2>Sobre mim</h2>
         <p>Sou João Teodoro, tenho 23 anos. Curso Engenharia de Software e estou começando no desenvolvimento front-end. Também estou aprendendo back-end e as demais áreas da Engenharia de Software. Me interesso por tecnologia, por desenvolvimento web e por aprender um pouco mais a cada projeto.</p>
       </div>
@@ -292,6 +353,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
   <section id="conhecimentos">
     <div class="wrap">
       <div class="sec-head rv">
+        <span class="eyebrow"><b>02</b>// conhecimentos</span>
         <h2>Conhecimentos técnicos</h2>
       </div>
       <ul class="techs rv">
@@ -300,12 +362,25 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
         <li class="glass tile"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 4h48l-4.4 49.5L32 60 12.4 53.5z" fill="#1572B6"/><path d="M32 8v48l16.3-5.4L51.6 8z" fill="#33A9DC"/><text x="32" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="26" fill="#fff">3</text></svg>CSS</li>
         <li class="glass tile"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="5" fill="#F7DF1E"/><text x="53" y="52" text-anchor="end" font-family="Arial,sans-serif" font-weight="800" font-size="24" fill="#111">JS</text></svg>JavaScript</li>
       </ul>
+      <div class="editor rv" role="group" aria-label="Exemplos de código simples">
+        <div class="ed-top">
+          <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+          <div class="tabs">
+            <button class="tab" type="button" data-f="c" aria-pressed="true">main.c</button>
+            <button class="tab" type="button" data-f="html" aria-pressed="false">index.html</button>
+            <button class="tab" type="button" data-f="css" aria-pressed="false">style.css</button>
+            <button class="tab" type="button" data-f="js" aria-pressed="false">script.js</button>
+          </div>
+        </div>
+        <pre><code id="ed-code"></code></pre>
+      </div>
     </div>
   </section>
 
   <section id="projetos">
     <div class="wrap">
       <div class="sec-head rv">
+        <span class="eyebrow"><b>03</b>// projetos</span>
         <h2>Projetos</h2>
         <p>Projetos pessoais e acadêmicos em construção.</p>
       </div>
@@ -326,6 +401,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
   <section id="experiencia">
     <div class="wrap">
       <div class="sec-head rv">
+        <span class="eyebrow"><b>04</b>// experiência</span>
         <h2>Experiência profissional</h2>
       </div>
       <div class="exp rv">
@@ -367,6 +443,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> João Teodoro</span>
+    <span class="mono">feito com HTML, CSS e JavaScript</span>
     <a href="#top">Voltar ao topo</a>
   </div>
 </footer>
@@ -445,6 +522,53 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
   var paused=false,pb=document.getElementById('pause');
   pb.addEventListener('click',function(){paused=!paused;document.documentElement.classList.toggle('paused',paused);pb.textContent=paused?'Retomar animações':'Pausar animações';pb.setAttribute('aria-pressed',String(paused))});
 
+  /* linha "aprendendo ..." */
+  var word=document.getElementById('word');
+  if(word){
+    var words=['HTML','CSS','JavaScript','C','back-end','Engenharia de Software'],wi=0,ci=words[0].length,del=true;
+    (function tick(){
+      var d=90;
+      if(paused){setTimeout(tick,300);return}
+      if(del){ci--;d=45;if(ci<=0){del=false;wi=(wi+1)%words.length;ci=0;d=250}}
+      else{ci++;d=85;if(ci>=words[wi].length){ci=words[wi].length;del=true;d=1700}}
+      word.textContent=words[wi].slice(0,ci);
+      setTimeout(tick,d);
+    })();
+  }
+
+  /* editor de código */
+  var codeEl=document.getElementById('ed-code');
+  if(codeEl){
+    var snip={
+      c:['<span class="c">// meu primeiro programa em C</span>','<span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>','','<span class="k">int</span> <span class="f">main</span>(<span class="k">void</span>) {','    <span class="f">printf</span>(<span class="s">"Olá, mundo!\n"</span>);','    <span class="k">return</span> <span class="n">0</span>;','}'],
+      html:['<span class="c">&lt;!-- minha primeira página --&gt;</span>','<span class="t">&lt;h1&gt;</span>Olá, mundo!<span class="t">&lt;/h1&gt;</span>','<span class="t">&lt;p&gt;</span>Estou aprendendo a criar sites.<span class="t">&lt;/p&gt;</span>'],
+      css:['<span class="c">/* deixando o título mais bonito */</span>','<span class="t">h1</span> {','  <span class="f">color</span>: <span class="n">#a08cf0</span>;','  <span class="f">font-size</span>: <span class="n">2rem</span>;','}'],
+      js:['<span class="c">// primeiros passos em JavaScript</span>','<span class="k">const</span> nome = <span class="s">"João"</span>;','<span class="f">console</span>.<span class="f">log</span>(<span class="s">`Olá, ${nome}!`</span>);']
+    };
+    var order=['c','html','css','js'],tabs=document.querySelectorAll('.tab'),touched=false;
+    function show(k){
+      tabs.forEach(function(t){t.setAttribute('aria-pressed',String(t.getAttribute('data-f')===k))});
+      codeEl.innerHTML=snip[k].map(function(l,i){return '<span class="ln" data-n="'+(i+1)+'" style="--i:'+i+'">'+(l||' ')+'</span>'}).join('');
+      codeEl.setAttribute('data-k',k);
+    }
+    show('c');
+    tabs.forEach(function(t){t.addEventListener('click',function(){touched=true;show(t.getAttribute('data-f'))})});
+    var edVisible=false;
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){edVisible=en[0].isIntersecting}).observe(codeEl);
+    setInterval(function(){
+      if(touched||paused||!edVisible||document.hidden)return;
+      show(order[(order.indexOf(codeEl.getAttribute('data-k'))+1)%order.length]);
+    },5500);
+  }
+
+  /* brilho que segue o mouse */
+  var gc=document.getElementById('gc');
+  if(gc&&canHover){
+    var gx=innerWidth/2,gy=innerHeight/2,px=gx,py=gy,gon=false;
+    addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;if(!gon){gon=true;gc.classList.add('on')}});
+    (function gl(){gx+=(px-gx)*.12;gy+=(py-gy)*.12;gc.style.transform='translate('+gx+'px,'+gy+'px)';requestAnimationFrame(gl)})();
+  }
+
   /* ---------- 3D: as linguagens orbitando a foto ---------- */
   var stage=document.getElementById('stage'),cv=document.getElementById('scene');
   if(!window.THREE){stage.classList.add('no3d');return}
@@ -466,6 +590,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
     function ring(rad,op,col){return new T.Mesh(new T.TorusGeometry(rad,.009,8,200),new T.MeshBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false}))}
     tilt.add(ring(R,.55,0xa08cf0));
     var r2=ring(R*1.12,.22,0x6ea8ff);tilt.add(r2);
+    var packets=[];for(var q=0;q<5;q++){var pm=new T.Mesh(new T.SphereGeometry(.05,10,10),new T.MeshBasicMaterial({color:q%2?0x6ea8ff:0xffffff}));pm.userData={o:q*1.26,sp:.55+q*.13,rr:R*(q%2?1.12:1)};tilt.add(pm);packets.push(pm)}
 
     function badge(label,color,shape,fg){
       var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d');
@@ -506,6 +631,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
         var k=.5+.5*Math.max(-1,Math.min(1,wp.z/R));
         var sc=.62+.34*k;s.scale.set(sc,sc,1);s.material.opacity=.55+.45*k;
       });
+      packets.forEach(function(m){var d=m.userData,a=d.o+t*d.sp;m.position.set(Math.cos(a)*d.rr,Math.sin(a)*d.rr,0)});
       r2.rotation.z=t*.12;
       dust.rotation.y=t*.03;dust.rotation.x=t*.012;
       mouse.rotation.y+=(tx*.35-mouse.rotation.y)*.05;
