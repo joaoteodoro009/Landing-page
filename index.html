@@ -192,6 +192,12 @@ html.paused *,html.paused *::before,html.paused *::after{animation-play-state:pa
 .slide[data-pos="2"]{z-index:1;transform:translate3d(32px,-22px,-120px) rotateY(-9deg);filter:brightness(.5)}
 .slide.out{z-index:4;transform:translate3d(-30%,6px,120px) rotateY(-78deg) rotateZ(-4deg);opacity:0;filter:brightness(1)}
 .slide.snap{transition:none}
+.slide:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="2"]){z-index:0;opacity:0;transform:translate3d(32px,-22px,-140px) rotateY(-9deg)}
+.pcard+.pcard{margin-top:28px}
+.pcard.rev{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.pcard.rev .pshot{order:2;border-right:0;border-left:1px solid var(--line)}
+.pnote{margin:14px 0 0;font-size:.85rem;color:var(--muted)}
+.btn.off{cursor:default;opacity:.6;background:transparent;border:1px dashed var(--line2);box-shadow:none;color:var(--muted)}
 .pdots{display:flex;justify-content:center;gap:2px}
 .pdt{position:relative;width:32px;height:32px;border:0;background:none;cursor:pointer}
 .pdt::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:4px;margin:-2px 0 0 -11px;border-radius:4px;background:var(--line2);transition:background .3s,width .3s,margin .3s}
@@ -257,7 +263,7 @@ footer{padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1p
 @media (max-width:640px){
   section{padding:60px 0}
   .about-grid{grid-template-columns:1fr}
-  .pcard{grid-template-columns:minmax(0,1fr)}.pshot{border-right:0;border-bottom:1px solid var(--line);padding:16px}.pinfo{padding:26px}
+  .pcard,.pcard.rev{grid-template-columns:minmax(0,1fr)}.pshot,.pcard.rev .pshot{order:0;border-right:0;border-left:0;border-bottom:1px solid var(--line);padding:16px}.pinfo{padding:26px}
   .about-card,.exp-card{padding:26px}
   .exp{gap:0 18px}
   .actions .btn{flex:1 1 100%}
@@ -447,10 +453,10 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
       </div>
     </div>
 
-    <a class="cx-card" data-a="card" href="#projetos" aria-label="Ver o projeto Studio Bárbara Gomes">
+    <a class="cx-card" data-a="card" href="#projetos" aria-label="Ver os projetos">
       <span class="cx-ctext">
-        <span><small>Projeto 01</small><b>Studio Bárbara Gomes</b></span>
-        <span class="cx-big">01<em>site publicado</em></span>
+        <span><small>Projetos</small><b>Studio Bárbara Gomes e site de casamento</b></span>
+        <span class="cx-big">02<em>projetos entregues</em></span>
       </span>
       <span class="cx-cimg"><img data-a="cimg" src="projeto-barbara-hero.jpg" alt="" width="900" height="424"></span>
       <span class="cx-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
@@ -553,7 +559,7 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
       <div class="sec-head rv">
         <span class="eyebrow"><b>03</b>// projetos</span>
         <h2>Projetos</h2>
-        <p>Trabalho real, publicado e no ar.</p>
+        <p>Trabalhos reais, feitos para clientes.</p>
       </div>
       <article class="glass pcard rv">
         <div class="pshot" id="pshot" role="group" aria-roledescription="carrossel" aria-label="Imagens do site Studio Bárbara Gomes">
@@ -573,6 +579,27 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
             <a class="btn" href="https://studeobarbaragomes.vercel.app/" target="_blank" rel="noopener">Ver site</a>
             <a class="btn ghost" href="#contato">Quero um site assim</a>
           </p>
+        </div>
+      </article>
+      <article class="glass pcard rev rv">
+        <div class="pshot" role="group" aria-roledescription="carrossel" aria-label="Imagens do site de casamento">
+          <div class="slides"><div class="pstack"><img class="slide on" src="casamento-1.jpg" width="1000" height="472" loading="lazy" alt="Capa do convite com monograma das iniciais dos noivos entre rosas brancas e botão Abrir"><img class="slide" src="casamento-2.jpg" width="1000" height="472" loading="lazy" alt="Abertura do site com o nome dos noivos e a data sobre uma pintura de lago com dois cisnes"><img class="slide" src="casamento-3.jpg" width="1000" height="472" loading="lazy" alt="Seção Programação do dia com os horários da chegada, da cerimônia e da recepção"><img class="slide" src="casamento-4.jpg" width="1000" height="472" loading="lazy" alt="Formulário de confirmação de presença com nome, e-mail, presença, número de pessoas e recado"><img class="slide" src="casamento-5.jpg" width="1000" height="472" loading="lazy" alt="Lista de presentes dividida em cozinha e quarto, com botões Quero presentear"><img class="slide" src="casamento-6.jpg" width="1000" height="472" loading="lazy" alt="Seção do local da festa com foto do espaço; o endereço aparece desfocado"></div></div>
+          <div class="pdots"><button type="button" class="pdt on" aria-label="Ver imagem 1 de 6" aria-current="true"></button><button type="button" class="pdt" aria-label="Ver imagem 2 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 3 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 4 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 5 de 6"></button><button type="button" class="pdt" aria-label="Ver imagem 6 de 6"></button></div>
+        </div>
+        <div class="pinfo">
+          <span class="tag">Projeto 02 · Site de casamento</span>
+          <h3>Site de casamento</h3>
+          <p>Site de uma página para um casamento, com convite animado na abertura, programação do dia, confirmação de presença e lista de presentes. Os noivos acompanham tudo por um painel próprio.</p>
+          <ul class="checks">
+            <li>Confirmação de presença salva em banco de dados</li>
+            <li>Lista de presentes com reserva e bloqueio automático do item</li>
+            <li>Painel privado para os noivos verem confirmações e presentes</li>
+          </ul>
+          <p class="pbtns">
+            <a class="btn" href="https://joaoteodoro009.github.io/Casamento-Lista/" target="_blank" rel="noopener" data-until="2027-01-19" data-off="Site encerrado após o casamento" data-note="#casnote">Ver site</a>
+            <a class="btn ghost" href="#contato">Quero um site assim</a>
+          </p>
+          <p class="pnote" id="casnote" data-after="O site ficou no ar até o dia do casamento, como combinado com os noivos.">No ar até 18 de janeiro de 2027. Dados pessoais desfocados nas imagens.</p>
         </div>
       </article>
       <p class="pmore rv">O próximo projeto aqui pode ser o seu. <a href="#contato">Vamos conversar?</a></p>
@@ -694,7 +721,7 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
 
   /* carrossel do projeto */
   (function(){
-    var box=document.getElementById('pshot');if(!box)return;
+    document.querySelectorAll('.pshot').forEach(function(box){
     var sl=box.querySelectorAll('.slide'),dt=box.querySelectorAll('.pdt'),cur=0,hold=false,vis=false,t0;
     function place(){sl.forEach(function(e,i){e.setAttribute('data-pos',String((i-cur+sl.length)%sl.length))})}
     function go(n){
@@ -721,7 +748,15 @@ html.cx-pre #hdr{transform:translateY(-110%);opacity:0}
     if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting;t0=Date.now()},{threshold:.3}).observe(box);else vis=true;
     t0=Date.now();
     setInterval(function(){if(hold||paused||!vis||document.hidden)return;if(Date.now()-t0>3600)go(cur+1)},400);
+    });
   })();
+
+  /* links que saem do ar numa data (ex.: site de casamento) */
+  document.querySelectorAll('[data-until]').forEach(function(a){
+    var end=new Date(a.getAttribute('data-until')+'T00:00:00');
+    if(new Date()>=end){var sp=document.createElement('span');sp.className='btn off';sp.textContent=a.getAttribute('data-off');a.replaceWith(sp);
+      var n=document.querySelector(a.getAttribute('data-note')||'#x');if(n)n.textContent=n.getAttribute('data-after')}
+  });
 
   /* copy email */
   var copyBtn=document.getElementById('copy'),toast=document.getElementById('toast'),tt;
