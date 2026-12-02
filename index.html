@@ -154,7 +154,7 @@ footer code{font-family:var(--mono);font-size:12px}
     </ul>
     <div class="facts" data-reveal>
       <div class="fact"><strong data-count="23">0</strong><small>anos</small></div>
-      <div class="fact"><strong data-count="2">0</strong><small>projetos entregues</small></div>
+      <div class="fact"><strong data-count="3">0</strong><small>projetos entregues</small></div>
       <div class="fact"><strong>100%</strong><small>responsivo</small></div>
     </div>
   </div></div>
@@ -179,22 +179,28 @@ footer code{font-family:var(--mono);font-size:12px}
     <div class="projs">
       <div class="proj on" data-proj="0">
         <span class="kick" style="margin:0">Projeto 01 · Site para cliente</span>
-        <h3>Studio Bárbara Gomes</h3>
-        <p>Site de uma página para uma profissional de design de sobrancelhas e micropigmentação. Objetivo: apresentar os serviços com elegância e transformar visitas em conversas no WhatsApp.</p>
-        <div class="btns" style="margin-top:22px"><a class="btn pri" href="https://studeobarbaragomes.vercel.app/" target="_blank" rel="noopener">Ver site</a><button class="btn" data-gal="0">⤢ Ver imagens</button><a class="btn" href="#contato">Quero um site assim</a></div>
+        <h3>Maria Eduarda · Personal trainer</h3>
+        <p>Site de uma página para uma personal trainer de treino funcional em Vera Cruz de Minas. Visual escuro com laranja, foto da profissional e halteres em destaque. Objetivo: mostrar como funciona o acompanhamento e levar o aluno a marcar a primeira aula pelo WhatsApp.</p>
+        <div class="btns" style="margin-top:22px"><a class="btn pri" href="https://mariaeduardapersonaltrainer.vercel.app/" target="_blank" rel="noopener">Ver site</a><button class="btn" data-gal="0">⤢ Ver imagens</button><a class="btn" href="#contato">Quero um site assim</a></div>
       </div>
       <div class="proj" data-proj="1">
-        <span class="kick" style="margin:0">Projeto 02 · Site de casamento</span>
+        <span class="kick" style="margin:0">Projeto 02 · Site para cliente</span>
+        <h3>Studio Bárbara Gomes</h3>
+        <p>Site de uma página para uma profissional de design de sobrancelhas e micropigmentação. Objetivo: apresentar os serviços com elegância e transformar visitas em conversas no WhatsApp.</p>
+        <div class="btns" style="margin-top:22px"><a class="btn pri" href="https://studeobarbaragomes.vercel.app/" target="_blank" rel="noopener">Ver site</a><button class="btn" data-gal="1">⤢ Ver imagens</button><a class="btn" href="#contato">Quero um site assim</a></div>
+      </div>
+      <div class="proj" data-proj="2">
+        <span class="kick" style="margin:0">Projeto 03 · Site de casamento</span>
         <h3>Site de casamento</h3>
         <p>Site de uma página para um casamento, com convite animado na abertura, programação do dia, confirmação de presença e lista de presentes. Os noivos acompanham tudo por um painel próprio.</p>
-        <div class="btns" style="margin-top:22px"><button class="btn pri" data-gal="1">⤢ Ver imagens</button><a class="btn" href="#contato">Quero um site assim</a></div>
+        <div class="btns" style="margin-top:22px"><button class="btn pri" data-gal="2">⤢ Ver imagens</button><a class="btn" href="#contato">Quero um site assim</a></div>
         <p style="font-size:13px;margin:14px 0 0">Dados pessoais desfocados nas imagens.</p>
       </div>
     </div>
-    <div class="count"><button class="arrow" id="pprev" aria-label="Projeto anterior">←</button><span id="pnum">01</span><i><b id="pbar"></b></i><span>02</span><button class="arrow" id="pnext" aria-label="Próximo projeto">→</button></div>
+    <div class="count"><button class="arrow" id="pprev" aria-label="Projeto anterior">←</button><span id="pnum">01</span><i><b id="pbar"></b></i><span>03</span><button class="arrow" id="pnext" aria-label="Próximo projeto">→</button></div>
   </div>
   <div class="viewer" data-reveal role="group" aria-roledescription="galeria" aria-label="Imagens do projeto">
-    <div class="vframe"><img id="vImg" src="projeto-barbara-hero.jpg" width="900" height="424" alt=""><button class="arrow vprev" id="vPrev" type="button" aria-label="Imagem anterior">←</button><button class="arrow vnext" id="vNext" type="button" aria-label="Próxima imagem">→</button><button class="arrow vzoom" id="vZoom" type="button" aria-label="Ver em tela cheia">⤢</button></div>
+    <div class="vframe"><img id="vImg" src="projeto-maria-hero.jpg" width="1200" height="567" alt=""><button class="arrow vprev" id="vPrev" type="button" aria-label="Imagem anterior">←</button><button class="arrow vnext" id="vNext" type="button" aria-label="Próxima imagem">→</button><button class="arrow vzoom" id="vZoom" type="button" aria-label="Ver em tela cheia">⤢</button></div>
     <div class="vbar"><span id="vNum" aria-live="polite">01 / 03</span><div class="vthumbs" id="vThumbs"></div></div>
   </div></div>
 </section>
@@ -229,8 +235,8 @@ footer code{font-family:var(--mono);font-size:12px}
   <div class="lb-thumbs" id="lbThumbs"></div>
 </div>
 <script>
-const GALLERY=[{title:'Studio Bárbara Gomes',imgs:['projeto-barbara-hero.jpg','projeto-barbara-servicos.jpg','projeto-barbara-processo.jpg']},{title:'Site de casamento',imgs:['casamento-1.jpg','casamento-2.jpg','casamento-3.jpg','casamento-4.jpg','casamento-5.jpg','casamento-6.jpg']}];
-const ALT=[['Início do site: título "Sobrancelhas e lábios com naturalidade e precisão" e foto de um olho com sobrancelha desenhada','Seção de serviços com quatro cartões: design personalizado, brow lamination, micropigmentação e micropigmentação labial','Seção de processo com foto de um atendimento e os quatro passos do primeiro contato ao retoque'],['Capa do convite com monograma das iniciais dos noivos entre rosas brancas e botão Abrir','Abertura do site com o nome dos noivos e a data sobre uma pintura de lago com dois cisnes','Seção Programação do dia com os horários da chegada, da cerimônia e da recepção','Formulário de confirmação de presença com nome, e-mail, presença, número de pessoas e recado','Lista de presentes dividida em cozinha e quarto, com botões Quero presentear','Seção do local da festa com foto do espaço; o endereço aparece desfocado']];
+const GALLERY=[{title:'Maria Eduarda · Personal trainer',imgs:['projeto-maria-hero.jpg','projeto-maria-diferenciais.jpg','projeto-maria-treinos.jpg','projeto-maria-sobre.jpg']},{title:'Studio Bárbara Gomes',imgs:['projeto-barbara-hero.jpg','projeto-barbara-servicos.jpg','projeto-barbara-processo.jpg']},{title:'Site de casamento',imgs:['casamento-1.jpg','casamento-2.jpg','casamento-3.jpg','casamento-4.jpg','casamento-5.jpg','casamento-6.jpg']}];
+const ALT=[['Início do site: título "Treino forte. Perto de você." sobre fundo escuro e laranja, com foto da personal trainer de braços cruzados','Faixa de diferenciais: treino individual, acompanhamento de perto, avaliação física e perto de casa, acima de um halter em 3D','Seção "Levante mais" com um halter de anilhas pretas e trava laranja e o botão Marcar aula','Seção "Eu sou a Maria Eduarda" com apresentação, registro profissional e a seção Onde atendo com o endereço'],['Início do site: título "Sobrancelhas e lábios com naturalidade e precisão" e foto de um olho com sobrancelha desenhada','Seção de serviços com quatro cartões: design personalizado, brow lamination, micropigmentação e micropigmentação labial','Seção de processo com foto de um atendimento e os quatro passos do primeiro contato ao retoque'],['Capa do convite com monograma das iniciais dos noivos entre rosas brancas e botão Abrir','Abertura do site com o nome dos noivos e a data sobre uma pintura de lago com dois cisnes','Seção Programação do dia com os horários da chegada, da cerimônia e da recepção','Formulário de confirmação de presença com nome, e-mail, presença, número de pessoas e recado','Lista de presentes dividida em cozinha e quarto, com botões Quero presentear','Seção do local da festa com foto do espaço; o endereço aparece desfocado']];
 (()=>{const vImg=document.getElementById('vImg'),vNum=document.getElementById('vNum'),vTh=document.getElementById('vThumbs');let vP=0,vI=0;
  GALLERY.forEach(g=>g.imgs.forEach(s=>{const i=new Image();i.src=s}));
  function draw(){const g=GALLERY[vP];vI=(vI+g.imgs.length)%g.imgs.length;vImg.classList.add('fade');
@@ -337,7 +343,7 @@ function screen(src,w,h){const g=new THREE.Group();const tx=loader.load(src);tx.
  const frame=new THREE.Mesh(new THREE.PlaneGeometry(w+.12,h+.12),new THREE.MeshBasicMaterial({color:0x8b5cf6,transparent:true,opacity:0}));frame.position.z=-.01;
  const img=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:0}));g.add(frame,img);g.userData={frame,img};scene.add(g);return g}
 const scrA=screen('projeto-barbara-hero.jpg',3.4,1.6),scrB=screen('casamento-2.jpg',3.0,1.42);
-let pIdx=0,pS=0;const goProj=d=>{pIdx=(pIdx+d+2)%2};
+let pIdx=0,pS=0;const goProj=d=>{pIdx=(pIdx+d+3)%3};
 document.getElementById('pprev').onclick=()=>goProj(-1);document.getElementById('pnext').onclick=()=>goProj(1);
 addEventListener('keydown',e=>{if(Math.round(cur)!==3)return;if(e.key==='ArrowRight')goProj(1);if(e.key==='ArrowLeft')goProj(-1)});
 
@@ -382,7 +388,7 @@ function frame(){clock.update();const t=clock.getElapsed();
  scrB.position.set(L(ox+1.9,ox+.2,b)+(1-w3)*4,oy+L(-.5,0,b)+Math.cos(t*.8)*.05,L(-2.4,.4,b));scrB.rotation.set(mS.y*.05,L(-.5,-.25,b)+mS.x*.08,L(-.06,0,b));
  for(const[g,o]of[[scrA,L(1,.12,b)],[scrB,L(.12,1,b)]]){g.userData.img.material.opacity=w3*o*vis;g.userData.frame.material.opacity=w3*o*.6*vis}
  const act=pIdx;if(act!==lastActive){projEls.forEach((e,i)=>e.classList.toggle('on',i===act));document.getElementById('pnum').textContent='0'+(act+1);lastActive=act;window.showViewer&&showViewer(act)}
- document.getElementById('pbar').style.transform=`scaleX(${.5+b*.5})`;
+ document.getElementById('pbar').style.transform=`scaleX(${(pS+1)/3})`;
  // camera
  cam.position.set(mS.x*.35,-mS.y*.25,val(K.cz,s));cam.lookAt(0,0,0);
  renderer.render(scene,cam);}
