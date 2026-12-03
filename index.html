@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>João Teodoro — Sites feitos para gerar contatos</title>
+<meta name="description" content="Landing pages e sites responsivos para profissionais, pequenos negócios e eventos. Atendimento direto, site pronto para o celular e publicado na internet. Peça seu orçamento.">
+<meta property="og:title" content="João Teodoro — Sites feitos para gerar contatos">
+<meta property="og:description" content="Landing pages e sites responsivos para profissionais, pequenos negócios e eventos. Peça seu orçamento.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://joaoteodoro009.github.io/Landing-page/projeto-maria-hero.jpg">
+<meta name="theme-color" content="#06060f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b5cf6'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' fill='white' text-anchor='middle'%3EJT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Montserrat:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="importmap">
@@ -50,8 +57,6 @@ p{font-size:17px;line-height:1.65;color:var(--mute);text-wrap:pretty}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mute);margin-bottom:26px;background:rgba(10,10,24,.5)}
 .pill i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
-.typed{font-family:var(--mono);font-size:14px;color:var(--mute);margin:6px 0 30px}.typed em{color:var(--vio2);font-style:normal}
-.caret{display:inline-block;width:8px;height:16px;background:var(--vio2);vertical-align:-3px;margin-left:3px;animation:pulse 1s steps(1) infinite}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;font-weight:600;font-size:15px;color:var(--ink);border:1px solid var(--line);background:rgba(10,10,24,.6);transition:transform .25s,background .25s,box-shadow .25s}
 .btn:hover{color:var(--ink);transform:translateY(-2px);background:rgba(139,92,246,.14)}
@@ -73,6 +78,7 @@ p{font-size:17px;line-height:1.65;color:var(--mute);text-wrap:pretty}
 .tall{min-height:auto;height:240vh;display:block;padding:0}
 .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:110px clamp(20px,6vw,96px) 60px}
 .toolhead{text-align:center;position:absolute;top:120px;left:0;right:0;padding:0 20px}
+.steptext{position:absolute;bottom:112px;left:0;right:0;margin:0 auto;max-width:600px;padding:0 20px;text-align:center;color:var(--ink);min-height:3.3em}
 .toolnames{position:absolute;bottom:60px;left:0;right:0;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 20px}
 .toolnames span{font-family:var(--mono);font-size:13px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mute);transition:all .4s}
 .toolnames span.on{color:var(--bg);background:var(--cy);border-color:var(--cy)}
@@ -113,6 +119,32 @@ footer code{font-family:var(--mono);font-size:12px}
 .vthumbs{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none}.vthumbs::-webkit-scrollbar{display:none}
 .vthumbs button{flex:none;width:76px;height:36px;padding:0;border-radius:8px;border:1px solid var(--line);overflow:hidden;background:#0c0b1c;opacity:.5;cursor:pointer;transition:opacity .25s,border-color .25s}
 .vthumbs button.on{opacity:1;border-color:var(--cy)}.vthumbs button:hover{opacity:.85}.vthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:26px 0 0;font-size:13px;color:var(--mute)}
+.trust li:before{content:"✓ ";color:var(--cy)}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.pcard{display:flex;flex-direction:column;gap:6px;padding:28px;border:1px solid var(--line);border-radius:22px;background:rgba(12,12,28,.72);backdrop-filter:blur(10px);transition:transform .3s,border-color .3s}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.45)}
+.pcard.hot{border-color:rgba(103,232,249,.4);box-shadow:0 30px 80px -30px rgba(139,92,246,.7)}
+.pcard h3{font-family:var(--disp);font-size:24px;margin:6px 0 0}
+.pcard p{font-size:15px;margin:6px 0 0}
+.pcard .list{margin:16px 0 24px;gap:10px}.pcard .list li{font-size:14px}
+.pcard .btn{margin-top:auto;justify-content:center}
+.faqsec{min-height:auto}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.qa details{border:1px solid var(--line);border-radius:16px;background:rgba(12,12,28,.72);backdrop-filter:blur(8px);margin-bottom:10px;padding:0 22px}
+.qa summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:16px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:"+";color:var(--vio2);font-family:var(--mono);font-size:20px;line-height:1;transition:transform .3s}
+.qa details[open] summary:after{transform:rotate(45deg)}
+.qa details p{margin:0 0 20px;font-size:15px}
+.quote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left;padding:26px;border:1px solid var(--line);border-radius:22px;background:rgba(12,12,28,.72);backdrop-filter:blur(10px)}
+.quote label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--mute)}
+.quote .full{grid-column:1/-1}
+.quote input,.quote select,.quote textarea{font:inherit;font-size:15px;color:var(--ink);background:rgba(6,6,15,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+.quote input:focus,.quote select:focus,.quote textarea:focus{outline:none;border-color:var(--vio2);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+.quote button{justify-content:center}.quote small{text-align:center;color:var(--mute);font-size:12px}
+@media(max-width:820px){.pk,.faq,.quote{grid-template-columns:minmax(0,1fr)}.scrollcue{display:none}}
+@media(max-width:560px){.navig{display:none}.steptext{bottom:150px;font-size:15px}}
 @media(max-width:820px){.dots{display:none}.pgrid{grid-template-columns:minmax(0,1fr)}.vframe .arrow{width:40px;height:40px;margin-top:-20px}.vprev{left:8px}.vnext{right:8px}.facts{grid-template-columns:1fr}.half{max-width:none}.ghost{font-size:40vw}}
 </style>
 </head>
@@ -121,10 +153,10 @@ footer code{font-family:var(--mono);font-size:12px}
 <div class="bar" id="bar"></div>
 <nav>
   <a class="brand" href="#inicio"><b>JT</b>João Teodoro</a>
-  <div class="links"><a href="#sobre">Sobre</a><a href="#ferramentas">Conhecimentos</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></div>
-  <div style="display:flex;align-items:center;gap:14px"><a href="https://www.instagram.com/devjoaoteodoro?knvt=ajVkbXFsMXoyenNy" target="_blank" rel="noopener" aria-label="Instagram" style="color:var(--mute);font-size:13px">Instagram</a><a class="btn pri" href="#contato" style="padding:10px 18px;font-size:13px">Quero um site</a></div>
+  <div class="links"><a href="#sobre">Sobre</a><a href="#processo">Como funciona</a><a href="#projetos">Projetos</a><a href="#pacotes">Pacotes</a><a href="#contato">Contato</a></div>
+  <div style="display:flex;align-items:center;gap:14px"><a class="navig" href="https://www.instagram.com/devjoaoteodoro" target="_blank" rel="noopener" aria-label="Instagram" style="color:var(--mute);font-size:13px">Instagram</a><a class="btn pri" href="#contato" style="padding:10px 18px;font-size:13px">Pedir orçamento</a></div>
 </nav>
-<div class="dots" id="dots"><a href="#inicio">01</a><a href="#sobre">02</a><a href="#ferramentas">03</a><a href="#projetos">04</a><a href="#experiencia">05</a><a href="#contato">06</a></div>
+<div class="dots" id="dots"><a href="#inicio">01</a><a href="#sobre">02</a><a href="#processo">03</a><a href="#projetos">04</a><a href="#pacotes">05</a><a href="#contato">06</a></div>
 
 <main>
 <section id="inicio" data-scene="0">
@@ -133,8 +165,8 @@ footer code{font-family:var(--mono);font-size:12px}
     <h1 data-split>Olá, eu sou o João Teodoro.</h1>
     <h1 data-split style="margin-top:14px">Sites feitos para <span class="grad">gerar contatos</span></h1>
     <p data-reveal style="margin:26px 0 6px;max-width:460px">Landing pages e sites responsivos para profissionais e pequenos negócios, com contato direto pelo WhatsApp.</p>
-    <div class="typed" data-reveal><em>&gt;</em> aprendendo <span id="typed"></span><span class="caret"></span></div>
-    <div class="btns" data-reveal><a class="btn pri" href="#contato">Quero um site →</a><a class="btn" href="#projetos">Ver projetos</a></div>
+    <div class="btns" data-reveal style="margin-top:28px"><a class="btn pri" href="#contato">Pedir orçamento →</a><a class="btn" href="#projetos">Ver projetos</a></div>
+    <ul class="trust" data-reveal><li>3 sites entregues</li><li>Atendimento direto comigo</li><li>Orçamento sem compromisso</li></ul>
   </div></div>
   <div class="scrollcue">ROLE<span></span></div>
 </section>
@@ -144,8 +176,8 @@ footer code{font-family:var(--mono);font-size:12px}
 <section id="sobre" data-scene="1">
   <div class="wrap"><div class="half right">
     <span class="kick" data-reveal>01 // sobre</span>
-    <h2 data-split>Sobre mim</h2>
-    <p data-reveal style="margin-top:22px">Sou João Teodoro, tenho 23 anos e estudo Engenharia de Software na UniCesumar. Crio sites com foco no que importa para quem contrata: visual profissional, bom funcionamento no celular e um caminho fácil para o cliente entrar em contato. Também estou aprendendo back-end e procuro minha primeira oportunidade de estágio em tecnologia.</p>
+    <h2 data-split>Quem faz o seu site</h2>
+    <p data-reveal style="margin-top:22px">Sou João Teodoro, estudante de Engenharia de Software na UniCesumar. Crio sites com foco no que importa para quem contrata: visual profissional, bom funcionamento no celular e um caminho fácil para o seu cliente entrar em contato. Você fala direto comigo, do primeiro rascunho até o site no ar.</p>
     <ul class="list" data-reveal>
       <li>Atendimento direto comigo, do início ao fim</li>
       <li>Site pensado primeiro para o celular</li>
@@ -153,21 +185,21 @@ footer code{font-family:var(--mono);font-size:12px}
       <li>Seu site publicado e funcionando na internet</li>
     </ul>
     <div class="facts" data-reveal>
-      <div class="fact"><strong data-count="23">0</strong><small>anos</small></div>
-      <div class="fact"><strong data-count="3">0</strong><small>projetos entregues</small></div>
-      <div class="fact"><strong>100%</strong><small>responsivo</small></div>
+      <div class="fact"><strong data-count="3">0</strong><small>sites entregues</small></div>
+      <div class="fact"><strong>100%</strong><small>pronto para celular</small></div>
+      <div class="fact"><strong>1:1</strong><small>atendimento direto</small></div>
     </div>
   </div></div>
 </section>
 
-<section id="ferramentas" class="tall" data-scene="2" data-sticky>
+<section id="processo" class="tall" data-scene="2" data-sticky>
   <div class="stick">
     <div class="toolhead">
-      <span class="kick" data-reveal>02 // conhecimentos</span>
-      <h2 data-split>Ferramentas que uso</h2>
-      <p data-reveal style="margin:14px 0 0">A base de todo site que eu crio.</p>
+      <span class="kick" data-reveal>02 // como funciona</span>
+      <h2 data-split>Do primeiro contato ao site no ar</h2>
     </div>
-    <div class="toolnames" id="toolnames"><span>main.c</span><span>index.html</span><span>style.css</span><span>script.js</span></div>
+    <p id="stepText" class="steptext">Você me conta sobre o seu negócio, o seu público e o que o site precisa fazer.</p>
+    <div class="toolnames" id="toolnames"><span>1 · Conversa</span><span>2 · Layout</span><span>3 · Desenvolvimento</span><span>4 · Publicação</span></div>
   </div>
 </section>
 
@@ -175,7 +207,7 @@ footer code{font-family:var(--mono);font-size:12px}
   <div class="wrap pgrid"><div class="half">
     <span class="kick" data-reveal>03 // projetos</span>
     <h2 data-split>Projetos</h2>
-    <p data-reveal style="margin:14px 0 30px">Trabalhos reais, feitos para clientes.</p>
+    <p data-reveal style="margin:14px 0 30px">Trabalhos reais, feitos para clientes e publicados.</p>
     <div class="projs">
       <div class="proj on" data-proj="0">
         <span class="kick" style="margin:0">Projeto 01 · Site para cliente</span>
@@ -205,27 +237,68 @@ footer code{font-family:var(--mono);font-size:12px}
   </div></div>
 </section>
 
-<section id="experiencia" data-scene="4">
-  <div class="wrap"><div class="half right">
-    <span class="kick" data-reveal>04 // experiência</span>
-    <h2 data-split>Experiência profissional</h2>
-    <div class="tl" data-reveal>
-      <div class="item">
-        <h3>Auxiliar Administrativo</h3>
-        <div class="chips"><span>Rotinas administrativas</span><span>Licitações e contratos</span><span>Organização de documentos</span><span>Processos administrativos</span><span>Responsabilidade e organização</span></div>
-      </div>
+<section id="pacotes" data-scene="4">
+  <div class="wrap">
+    <span class="kick" data-reveal>04 // pacotes</span>
+    <h2 data-split>O que eu posso fazer por você</h2>
+    <p data-reveal style="margin:14px 0 0;max-width:560px">Todo pacote inclui design sob medida, versão para celular e o site publicado. O valor depende do que o seu projeto precisa, e o orçamento é sem compromisso.</p>
+    <div class="pk" data-reveal>
+      <article class="pcard">
+        <span class="kick" style="margin:0">Para profissionais e negócios</span>
+        <h3>Landing page</h3>
+        <p>Uma página que apresenta o seu trabalho e leva o visitante a falar com você.</p>
+        <ul class="list"><li>Seções de serviços, sobre e diferenciais</li><li>Botões de contato e WhatsApp em destaque</li><li>Fotos e textos organizados para vender</li><li>Site publicado e funcionando</li></ul>
+        <a class="btn pri" href="#contato" data-pacote="Landing page">Pedir orçamento</a>
+      </article>
+      <article class="pcard hot">
+        <span class="kick" style="margin:0">Casamentos e eventos</span>
+        <h3>Site de evento</h3>
+        <p>Um convite online completo, para os convidados acharem tudo em um só lugar.</p>
+        <ul class="list"><li>Abertura animada e programação do dia</li><li>Confirmação de presença salva em banco de dados</li><li>Lista de presentes com reserva</li><li>Painel privado para acompanhar tudo</li></ul>
+        <a class="btn pri" href="#contato" data-pacote="Site de evento">Pedir orçamento</a>
+      </article>
+      <article class="pcard">
+        <span class="kick" style="margin:0">Sob medida</span>
+        <h3>Tem outra ideia?</h3>
+        <p>Se o seu projeto não se encaixa nos pacotes, me conte o que você precisa e eu digo, com sinceridade, se consigo fazer e como.</p>
+        <ul class="list"><li>Conversa sem compromisso</li><li>Proposta clara antes de começar</li></ul>
+        <a class="btn" href="#contato" data-pacote="Outro projeto">Contar minha ideia</a>
+      </article>
     </div>
-  </div></div>
+  </div>
+</section>
+
+<section id="perguntas" class="faqsec">
+  <div class="wrap faq">
+    <div>
+      <span class="kick" data-reveal>05 // dúvidas</span>
+      <h2 data-split>Perguntas frequentes</h2>
+    </div>
+    <div class="qa" data-reveal>
+      <details><summary>Quanto custa um site?</summary><p>Depende do tamanho e das funções do site. Depois de entender o que você precisa, eu envio um orçamento com o valor fechado, sem compromisso.</p></details>
+      <details><summary>Quanto tempo leva para ficar pronto?</summary><p>O prazo é combinado antes de começar, de acordo com o projeto, e fica registrado no contrato.</p></details>
+      <details><summary>Preciso ter domínio ou hospedagem?</summary><p>Não precisa entender disso. Eu te ajudo a escolher e coloco o site no ar para você.</p></details>
+      <details><summary>O site funciona no celular?</summary><p>Sim. Todo site é pensado primeiro para o celular, que é por onde a maioria dos seus clientes vai acessar.</p></details>
+      <details><summary>Vou poder ver o site antes de ser publicado?</summary><p>Sim. Você acompanha o layout e pede ajustes antes de o site ir para o ar.</p></details>
+    </div>
+  </div>
 </section>
 
 <section id="contato" data-scene="5">
   <div class="cta">
-    <span class="kick" data-reveal>05 // contato</span>
+    <span class="kick" data-reveal>06 // contato</span>
     <h2 data-split style="font-size:clamp(38px,6vw,84px)">Vamos tirar o seu site do papel?</h2>
-    <p data-reveal>Me conte sobre o seu negócio e o que você precisa. Eu respondo pessoalmente e te ajudo a definir o melhor caminho para o seu site. Recrutadores: também estou aberto a estágio em tecnologia.</p>
-    <div class="btns" data-reveal><a class="btn pri" href="mailto:joaoteodoro.dev15@gmail.com?subject=Or%C3%A7amento%20de%20site">Pedir orçamento</a><button class="btn" type="button" id="copy">Copiar e-mail</button></div>
-    <p data-reveal style="margin:16px 0 0;font-size:14px">joaoteodoro.dev15@gmail.com</p>
-    <div class="social" data-reveal><a href="https://www.linkedin.com/in/joaoteodoro9/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/joaoteodoro009" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/devjoaoteodoro?knvt=ajVkbXFsMXoyenNy" target="_blank" rel="noopener">Instagram</a></div>
+    <p data-reveal>Me conte sobre o seu negócio e o que você precisa. Eu respondo pessoalmente com os próximos passos e o orçamento.</p>
+    <form class="quote" id="quote" data-reveal>
+      <label>Seu nome<input name="nome" required autocomplete="name" placeholder="Como posso te chamar?"></label>
+      <label>Seu negócio<input name="negocio" placeholder="Ex.: estúdio de beleza, personal trainer"></label>
+      <label>Tipo de site<select name="pacote" id="pacoteSel"><option>Landing page</option><option>Site de evento</option><option>Outro projeto</option></select></label>
+      <label class="full">O que você precisa?<textarea name="msg" rows="4" placeholder="Conte um pouco sobre o seu projeto"></textarea></label>
+      <button class="btn pri full" type="submit">Enviar pedido de orçamento →</button>
+      <small class="full">O botão abre o seu e-mail com a mensagem pronta. É só enviar.</small>
+    </form>
+    <div class="btns" data-reveal style="margin-top:22px"><button class="btn" type="button" id="copy">Copiar e-mail</button><a class="btn" href="mailto:joaoteodoro.dev15@gmail.com">joaoteodoro.dev15@gmail.com</a></div>
+    <div class="social" data-reveal><a href="https://www.instagram.com/devjoaoteodoro" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/joaoteodoro9/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/joaoteodoro009" target="_blank" rel="noopener">GitHub</a></div>
   </div>
 </section>
 </main>
@@ -262,7 +335,7 @@ document.getElementById('lbPrev').onclick=()=>{gI--;lbShow()};document.getElemen
 document.getElementById('lbThumbs').onclick=e=>{if(e.target.dataset.i){gI=+e.target.dataset.i;lbShow()}};
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;e.stopImmediatePropagation();if(e.key==='Escape')lbClose();if(e.key==='ArrowRight'){gI++;lbShow()}if(e.key==='ArrowLeft'){gI--;lbShow()}},true);
 </script>
-<footer><span>© 2026 João Teodoro</span><code>site feito por mim, com HTML, CSS e JavaScript</code><a href="#inicio">Voltar ao topo ↑</a></footer>
+<footer><span>© 2026 João Teodoro</span><code>este site também foi feito por mim</code><a href="#inicio">Voltar ao topo ↑</a></footer>
 
 <script>
 // split headings into words
@@ -276,11 +349,14 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
   e.target.querySelectorAll('[data-count]').forEach(c=>{const n=+c.dataset.count,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);c.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
   io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('[data-reveal],[data-split]').forEach(el=>io.observe(el));
-// typed
-const words=['JavaScript','back-end','Node.js','APIs'];let wi=0,ci=0,del=false;const ty=document.getElementById('typed');
-(function tick(){const w=words[wi];ci+=del?-1:1;ty.textContent=w.slice(0,ci);let d=del?50:110;if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;d=300}setTimeout(tick,d)})();
 // marquee
-const mq=document.getElementById('mq');const seg='<span>LANDING PAGES</span><span class="o">✦</span><span class="o">SITES RESPONSIVOS</span><span>✦</span><span>WHATSAPP</span><span class="o">✦</span><span class="o">HTML · CSS · JS</span><span>✦</span>';mq.innerHTML=seg+seg+seg;
+const mq=document.getElementById('mq');const seg='<span>LANDING PAGES</span><span class="o">✦</span><span class="o">SITES DE EVENTO</span><span>✦</span><span>PRONTO PARA CELULAR</span><span class="o">✦</span><span class="o">ORÇAMENTO SEM COMPROMISSO</span><span>✦</span>';mq.innerHTML=seg+seg+seg;
+// pacote -> formulário
+const pSel=document.getElementById('pacoteSel');
+document.querySelectorAll('[data-pacote]').forEach(a=>a.addEventListener('click',()=>{pSel.value=a.dataset.pacote}));
+document.getElementById('quote').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+ const body=`Olá, João!\n\nNome: ${f.get('nome')}\nNegócio: ${f.get('negocio')||'-'}\nTipo de site: ${f.get('pacote')}\n\nO que eu preciso:\n${f.get('msg')||'-'}\n`;
+ location.href='mailto:joaoteodoro.dev15@gmail.com?subject='+encodeURIComponent('Orçamento de site – '+f.get('pacote'))+'&body='+encodeURIComponent(body)};
 document.getElementById('copy').onclick=e=>{const b=e.currentTarget,ok=()=>{b.textContent='E-mail copiado ✓';setTimeout(()=>b.textContent='Copiar e-mail',1800)};try{navigator.clipboard.writeText('joaoteodoro.dev15@gmail.com').then(ok,()=>{b.textContent='joaoteodoro.dev15@gmail.com'})}catch(_){b.textContent='joaoteodoro.dev15@gmail.com'}};
 </script>
 
@@ -332,7 +408,9 @@ function tileTex(label,glyph,bg,fg){const cv=document.createElement('canvas');cv
  rr(c,166,110,180,180,36);c.fillStyle=bg;c.fill();c.fillStyle=fg;c.font='800 96px Unbounded, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(glyph,256,206);
  c.fillStyle='#ecebff';c.font='600 46px Unbounded, sans-serif';c.fillText(label,256,388);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
 const tools=new THREE.Group();scene.add(tools);
-const toolDefs=[['C','C','#1f5fb8','#fff'],['HTML','5','#e44d26','#fff'],['CSS','3','#2965f1','#fff'],['JavaScript','JS','#f7df1e','#111']];
+const toolDefs=[['Conversa','01','#8b5cf6','#fff'],['Layout','02','#6d3fe8','#fff'],['Código','03','#22b8cf','#06060f'],['No ar','04','#67e8f9','#06060f']];
+const STEPS=['Você me conta sobre o seu negócio, o seu público e o que o site precisa fazer.','Eu desenho o layout e te mostro antes de programar. Você pede os ajustes que quiser.','Com o layout aprovado, eu programo o site, leve e bem ajustado ao celular.','Eu coloco o site no ar e te entrego o endereço pronto para divulgar.'];
+const stepEl=document.getElementById('stepText');let lastStep=0;
 let tiles=[];
 function buildTiles(){tiles.forEach(t=>tools.remove(t));tiles=toolDefs.map(d=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.35,1.35),new THREE.MeshBasicMaterial({map:tileTex(...d),transparent:true,opacity:0,depthWrite:false}));tools.add(m);return m})}
 buildTiles();document.fonts.ready.then(buildTiles);
@@ -361,8 +439,8 @@ addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.cl
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();measure()}
 addEventListener('resize',resize);resize();
 
-const K={cx:[1.9,-2.1,0,0,-2.3,0],cy:[.1,0,.25,2.05,0,0],cs:[1.1,.85,.55,.24,.7,1.3],dim:[1,1,1,1,1,1],amp:[.24,.42,.18,.12,.3,.55],freq:[1.2,1.6,2.2,1.4,1.8,1.1],
- cz:[7,7,8,7,7,6.4],morph:[0,0,0,0,1,0],wave:[1,.6,.4,.3,0,1.4],ring:[1,1.3,1.8,.8,1.2,1.6]};
+const K={cx:[1.9,-2.1,0,0,3.4,0],cy:[.1,0,.25,2.05,-1.6,0],cs:[1.1,.85,.55,.24,.55,1.3],dim:[1,1,1,1,.45,1],amp:[.24,.42,.18,.12,.3,.55],freq:[1.2,1.6,2.2,1.4,1.8,1.1],
+ cz:[7,7,8,7,7,6.4],morph:[0,0,0,0,0,0],wave:[1,.6,.4,.3,.5,1.4],ring:[1,1.3,1.8,.8,1.2,1.6]};
 const sm=t=>t*t*(3-2*t);const L=(a,b,t)=>a+(b-a)*t;
 const val=(arr,s)=>{const i=Math.min(arr.length-2,Math.floor(s));return L(arr[i],arr[i+1],sm(Math.min(1,Math.max(0,s-i))))};
 const tn=[...document.querySelectorAll('#toolnames span')],projEls=[...document.querySelectorAll('[data-proj]')];
@@ -378,9 +456,9 @@ function frame(){clock.update();const t=clock.getElapsed();
  pU.uMorph.value=val(K.morph,s);pU.uAmp.value=val(K.wave,s);pU.uOff.value.set(-2.3*xs,0,-.5); // tools
  const w2=Math.max(0,1-Math.abs(s-2)*1.4),sp=subS[2];
  tiles.forEach((m,k)=>{const a=-Math.PI/2+k*Math.PI/2+sp*Math.PI*2-Math.PI*.25;const R=narrow?1.6:2.9;
-  m.position.set(Math.cos(a)*R,-.25+Math.sin(a)*(narrow?1.4:.9)-(1-w2)*2.5,Math.sin(a)*1.1);m.lookAt(cam.position);
+  m.position.set(Math.cos(a)*R,(narrow?-.5:-.25)+Math.sin(a)*(narrow?1.4:.9)-(1-w2)*2.5,Math.sin(a)*1.1);m.lookAt(cam.position);
   m.scale.setScalar((.6+.4*w2)*(1+Math.max(0,Math.sin(a))*.25)*(narrow?.8:1));m.material.opacity=w2*(.55+.45*(Math.sin(a)*.5+.5))});
- let ai=0,best=-2;tiles.forEach((m,k)=>{const v=Math.sin(-Math.PI*.75+k*Math.PI/2+sp*Math.PI*2);if(v>best){best=v;ai=k}});tn.forEach((e,i)=>e.classList.toggle('on',w2>.5&&i===ai));
+ let ai=0,best=-2;tiles.forEach((m,k)=>{const v=Math.sin(-Math.PI*.75+k*Math.PI/2+sp*Math.PI*2);if(v>best){best=v;ai=k}});tn.forEach((e,i)=>e.classList.toggle('on',w2>.5&&i===ai));if(w2>.5&&ai!==lastStep){lastStep=ai;stepEl.textContent=STEPS[ai]}
  // projects
  const w3=Math.max(0,1-Math.abs(s-3)*1.4),b=sm(Math.min(1,Math.max(0,pS)));
  const ox=narrow?0:2.2,oy=narrow?-1.6:0;const vis=0;
